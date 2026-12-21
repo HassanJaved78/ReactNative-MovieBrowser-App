@@ -201,7 +201,7 @@ Make sure you have installed:
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/HassanJaved78/MovieVerse.git
+[git clone https://github.com/HassanJaved78/MovieVerse.git](https://github.com/HassanJaved78/ReactNative-MovieBrowser-App.git)
 ```
 
 **2. Navigate to the project directory**
