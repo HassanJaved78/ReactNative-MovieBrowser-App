@@ -11,6 +11,9 @@ import {
 
 import { s, vs } from 'react-native-size-matters';
 import { useMovieDetails } from '../hooks/useMovieDetails';
+import { useWishlist } from '../context/WishlistContext';
+
+import { Heart } from 'lucide-react-native';
 
 const MovieDetailsScreen = ({ route }) => {
   const { movieId } = route.params;
@@ -22,6 +25,9 @@ const MovieDetailsScreen = ({ route }) => {
     error,
     refetch,
   } = useMovieDetails(movieId);
+
+  const { wishlist, addToWishlist, removeFromWishlist, isInWishlist } =
+    useWishlist();
 
   // Loading state
   if (isLoading) {
@@ -53,6 +59,8 @@ const MovieDetailsScreen = ({ route }) => {
       </View>
     );
   }
+
+  const isSaved = movie ? isInWishlist(movie.id) : false;
 
   const ratings = [
     {
@@ -119,6 +127,22 @@ const MovieDetailsScreen = ({ route }) => {
           ))}
         </View>
       )}
+
+      <Pressable
+        onPress={() => {
+          if (isSaved) {
+            removeFromWishlist(movie.id);
+          } else {
+            addToWishlist(movie);
+          }
+        }}
+        style={styles.wishlistButton}
+      >
+        <Text style={styles.wishlistButtonText}>
+          {isSaved ? 'Remove from Wishlist' : 'Add to Wishlist'}
+        </Text>
+        <Heart size={s(24)} color={'white'} fill={isSaved ? 'white' : 'none'} />
+      </Pressable>
 
       {/* Ratings */}
       {ratings.length > 0 && (
@@ -374,6 +398,23 @@ const styles = StyleSheet.create({
   sourceButtonText: {
     color: '#FFFFFF',
     fontSize: s(15),
+    fontWeight: 'bold',
+  },
+  wishlistButton: {
+    backgroundColor: '#E50914',
+    padding: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginVertical: 15,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: s(5),
+  },
+
+  wishlistButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: 'bold',
   },
 });

@@ -1,6 +1,8 @@
 import { StatusBar, StyleSheet, Text, useColorScheme } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import { WishlistProvider } from './src/context/WishlistContext';
+
 import { QueryClientProvider } from '@tanstack/react-query';
 import queryClient from './src/query/QueryClient';
 
@@ -11,9 +13,11 @@ import BottomTab from './src/navigation/BottomTab';
 function AppContent() {
   return (
     <SafeAreaView style={styles.container}>
-      <NavigationContainer>
-        <BottomTab />
-      </NavigationContainer>
+      <WishlistProvider>
+        <NavigationContainer>
+          <BottomTab />
+        </NavigationContainer>
+      </WishlistProvider>
     </SafeAreaView>
   );
 }
